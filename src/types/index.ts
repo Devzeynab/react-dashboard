@@ -1,59 +1,56 @@
 /**
- * Type definitions for the Dashboard application
+ * Type definitions for the Smart Expense Tracker application
  */
 
-// Weather data types from OpenWeatherMap API
-export interface WeatherData {
-  name: string;
-  main: {
-    temp: number;
-    feels_like: number;
-    temp_min: number;
-    temp_max: number;
-    pressure: number;
-    humidity: number;
-  };
-  weather: Array<{
-    main: string;
-    description: string;
-    icon: string;
-  }>;
-  wind: {
-    speed: number;
-    deg: number;
-  };
-  dt: number;
-}
+// Expense categories available in the app
+export type ExpenseCategory = 
+  | 'Food'
+  | 'Transport'
+  | 'Bills'
+  | 'Shopping'
+  | 'Entertainment'
+  | 'Healthcare'
+  | 'Education'
+  | 'Other';
 
-// Weather forecast data for hourly/daily charts
-export interface ForecastData {
-  date: string;
-  temperature: number;
-  humidity: number;
-  pressure: number;
-}
-
-// Chart data point type
-export interface ChartDataPoint {
-  name: string;
-  value: number;
-  [key: string]: string | number;
-}
-
-// Navigation menu item type
-export interface NavItem {
+// Expense entity structure
+export interface Expense {
   id: string;
-  label: string;
-  icon: string;
-  active?: boolean;
-}
-
-// Dashboard stats card data
-export interface StatCard {
   title: string;
-  value: string | number;
-  change: number;
-  changeType: 'increase' | 'decrease';
-  icon: string;
+  amount: number;
+  category: ExpenseCategory;
+  date: string; // ISO date string
+  createdAt: number; // timestamp for sorting
 }
 
+// Budget configuration
+export interface Budget {
+  monthlyBudget: number;
+  updatedAt: number; // timestamp
+}
+
+// Statistics data for dashboard
+export interface CategoryStats {
+  category: ExpenseCategory;
+  total: number;
+  percentage: number;
+  count: number;
+}
+
+export interface MonthlyStats {
+  totalSpending: number;
+  remainingBudget: number;
+  budgetPercentage: number;
+  categoryStats: CategoryStats[];
+  expenseCount: number;
+}
+
+// Filter options for expense list
+export interface ExpenseFilters {
+  category: ExpenseCategory | 'All';
+  startDate: string | null;
+  endDate: string | null;
+}
+
+// Theme mode
+export type ThemeMode = 'light' | 'dark';
